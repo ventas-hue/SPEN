@@ -1,0 +1,257 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import type { Question } from "../lib/types";
+import { labelArea } from "../lib/adaptive";
+
+type Props = {
+  question: Question;
+  index: number;
+  total: number;
+  revealAfterAnswer: boolean;
+  onAnswer: (correct: boolean, answer: unknown) => void;
+  timePressure?: boolean;
+};
+
+export function QuestionCard({
+  question,
+  index,
+  total,
+  revealAfterAnswer,
+  onAnswer,
+}: Props) {
+  const [answered, setAnswered] = useState(false);
+  const [selected, setSelected] = useState<number | null>(null);
+  const [order, setOrder] = useState<number[]>(() =>
+    question.type === "ordenamiento"
+      ? shuffleIdx(question.items.length)
+      : [],
+  );
+  const [matches, setMatches] = useState<number[]>(() =>
+    question.type === "relacion" ? question.left.map(() => -1) : [],
+  );
+
+  const isDirect = question.type === "directo" || question.type === "completamiento";
+  const isOrder = question.type === "ordenamiento";
+  const isMatch = question.type === "relacion";
+
+  const rightShuffled = useMemo(() => {
+    if (!isMatch) return [];
+    const idx = shuffleIdx(question.right.length);
+    return idx.map((i) => ({ label: question.right[i], originalIndex: i }));
+  }, [question, isMatch]);
+
+  function submitDirect(i: number) {
+    if (answered) return;
+    setSelected(i);
+    const ok = i === (question as any).correctIndex;
+    setAnswered(true);
+    onAnswer(ok, i);
+  }
+
+  function submitOrder() {
+    if (answered) return;
+    const correct =
+      isOrder &&
+      order.length === (question as any).correctOrder.length &&
+      order.every(
+        (v, idx) => v === (question as any).correctOrder[idx],
+      );
+    setAnswered(true);
+    onAnswer(!!correct, order);
+  }
+
+  function submitMatch() {
+    if (answered) return;
+    const correct =
+      isMatch &&
+      matches.every((v, i) => v === (question as any).correctMap[i]);
+    setAnswered(true);
+    onAnswer(!!correct, matches);
+  }
+
+  return (
+    <div className="card">
+      <div className="mb-3 flex items-center justify-between text-xs">
+        <span className="rounded-md bg-white/5 px-2 py-0.5 text-white/60">
+          {labelArea(question.area)}
+        </span>
+        <span className="text-white/40">
+          {index + 1} / {total} · {question.topic}
+        </span>
+      </div>
+
+      {question.context && (
+        <div className="mb-3 rounded-md border border-white/5 bg-black/30 p-3 text-sm text-white/70">
+          {question.context}
+        </div>
+      )}
+
+      <h2 className="mb-4 text-lg font-semibold leading-snug text-white">
+        {question.prompt}
+      </h2>
+
+      {isDirect && (
+        <div className="flex flex-col gap-2">
+          {(question as any).options.map((opt: string, i: number) => {
+            const correct = i === (question as any).correctIndex;
+            const isSelected = selected === i;
+            let cls = "option-btn";
+            if (answered) {
+              if (correct) cls += " correct";
+              else if (isSelected) cls += " incorrect";
+              cls += " disabled";
+            } else if (isSelected) cls += " selected";
+            return (
+              <button
+                key={i}
+                onClick={() => submitDirect(i)}
+                className={cls}
+                disabled={answered}
+              >
+                <span className="mr-2 font-mono text-white/50">
+                  {String.fromCharCode(65 + i)}.
+                </span>
+                {opt}
+              </button>
+            );
+          })}
+        </div>
+      )}
+
+      {isOrder && (
+        <div className="flex flex-col gap-2">
+          <p className="text-sm text-white/60">
+            Reordena arrastrando con los botones ↑ ↓.
+          </p>
+          {order.map((origIdx, pos) => (
+            <div
+              key={pos}
+              className="flex items-center gap-2 rounded-lg border border-white/10 bg-white/[0.02] px-3 py-2"
+            >
+              <span className="font-mono text-xs text-white/40">{pos + 1}.</span>
+              <span className="flex-1 text-sm">{(question as any).items[origIdx]}</span>
+              <button
+                className="btn-ghost px-2 py-1 text-sm"
+                onClick={() => moveItem(pos, -1, setOrder)}
+                disabled={answered || pos === 0}
+              >
+                ↑
+              </button>
+              <button
+                className="btn-ghost px-2 py-1 text-sm"
+                onClick={() => moveItem(pos, +1, setOrder)}
+                disabled={answered || pos === order.length - 1}
+              >
+                ↓
+              </button>
+            </div>
+          ))}
+          {!answered && (
+            <button className="btn-primary mt-2 self-start" onClick={submitOrder}>
+              Enviar orden
+            </button>
+          )}
+        </div>
+      )}
+
+      {isMatch && (
+        <div className="flex flex-col gap-3">
+          <p className="text-sm text-white/60">
+            Asigna a cada elemento de la izquierda una opción de la derecha.
+          </p>
+          {(question as any).left.map((leftLabel: string, i: number) => (
+            <div
+              key={i}
+              className="flex flex-wrap items-center gap-2 rounded-lg border border-white/10 bg-white/[0.02] p-3"
+            >
+              <div className="w-full font-medium text-white/90 md:w-1/2">
+                {i + 1}. {leftLabel}
+              </div>
+              <select
+                className="flex-1 rounded-md border border-white/10 bg-black/40 px-2 py-1 text-sm"
+                value={matches[i]}
+                disabled={answered}
+                onChange={(e) => {
+                  const v = Number(e.target.value);
+                  setMatches((prev) => {
+                    const n = [...prev];
+                    n[i] = v;
+                    return n;
+                  });
+                }}
+              >
+                <option value={-1}>— elegir —</option>
+                {rightShuffled.map((r, idx) => (
+                  <option key={idx} value={r.originalIndex}>
+                    {r.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+          ))}
+          {!answered && (
+            <button
+              className="btn-primary self-start"
+              disabled={matches.some((m) => m === -1)}
+              onClick={submitMatch}
+            >
+              Enviar relación
+            </button>
+          )}
+        </div>
+      )}
+
+      {answered && revealAfterAnswer && (
+        <div className="mt-5 rounded-lg border border-accent-400/30 bg-accent-400/5 p-4">
+          <div className="mb-2 text-xs font-semibold uppercase tracking-widest text-accent-400">
+            Explicación estratégica
+          </div>
+          <p className="mb-2 text-sm leading-relaxed text-white/90">
+            {question.explanation}
+          </p>
+          {question.trap && (
+            <p className="mb-2 text-sm text-amber-200/90">
+              <b>Trampa detectada:</b> {question.trap}
+            </p>
+          )}
+          {isDirect && (question as any).distractorExplanations && (
+            <ul className="mt-2 space-y-1 text-xs text-white/70">
+              {Object.entries((question as any).distractorExplanations).map(
+                ([k, v]) => (
+                  <li key={k}>
+                    <b>{String.fromCharCode(65 + Number(k))}:</b>{" "}
+                    {String(v)}
+                  </li>
+                ),
+              )}
+            </ul>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function shuffleIdx(n: number) {
+  const a = Array.from({ length: n }, (_, i) => i);
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function moveItem(
+  idx: number,
+  dir: number,
+  setter: React.Dispatch<React.SetStateAction<number[]>>,
+) {
+  setter((arr) => {
+    const next = [...arr];
+    const tgt = idx + dir;
+    if (tgt < 0 || tgt >= next.length) return next;
+    [next[idx], next[tgt]] = [next[tgt], next[idx]];
+    return next;
+  });
+}

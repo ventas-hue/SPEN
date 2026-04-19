@@ -1,0 +1,206 @@
+import type { Question } from "../types";
+
+export const matematicas: Question[] = [
+  {
+    id: "mat-001",
+    area: "matematicas",
+    type: "directo",
+    difficulty: "medio",
+    topic: "Porcentajes",
+    prompt:
+      "Un partido reportó gastos por $3,200,000. La Unidad Técnica detectó gastos no comprobados por $240,000. ¿Qué porcentaje del gasto total representa lo no comprobado?",
+    options: ["6.5%", "7.5%", "8.0%", "8.5%"],
+    correctIndex: 1,
+    explanation: "240,000 / 3,200,000 = 0.075 = 7.5%.",
+    trap: "Calcular sobre el monto no comprobado en vez del total.",
+  },
+  {
+    id: "mat-002",
+    area: "matematicas",
+    type: "directo",
+    difficulty: "alto",
+    topic: "Regla de tres / proporciones",
+    prompt:
+      "Si el tope de campaña equivale a 65% del tope del año anterior, y este era $4,800,000, ¿cuál es el nuevo tope?",
+    options: ["$2,880,000", "$3,120,000", "$3,360,000", "$3,600,000"],
+    correctIndex: 1,
+    explanation: "4,800,000 × 0.65 = 3,120,000.",
+  },
+  {
+    id: "mat-003",
+    area: "matematicas",
+    type: "directo",
+    difficulty: "medio",
+    topic: "Estadística descriptiva",
+    prompt:
+      "La mediana de {12, 15, 18, 22, 30, 35, 40} es:",
+    options: ["18", "22", "25", "30"],
+    correctIndex: 1,
+    explanation:
+      "Con 7 datos ordenados, la mediana es el cuarto valor: 22.",
+  },
+  {
+    id: "mat-004",
+    area: "matematicas",
+    type: "directo",
+    difficulty: "alto",
+    topic: "Interés y crecimiento",
+    prompt:
+      "Si un presupuesto crece 4% anual compuesto durante 3 años partiendo de $10,000,000, ¿cuál es el monto final aproximado?",
+    options: ["$11,200,000", "$11,249,000", "$11,300,000", "$11,400,000"],
+    correctIndex: 1,
+    explanation:
+      "10,000,000 × 1.04³ = 10,000,000 × 1.124864 = 11,248,640 ≈ 11,249,000.",
+    trap: "Calcular interés simple (12%) y obtener 11,200,000.",
+  },
+  {
+    id: "mat-005",
+    area: "matematicas",
+    type: "directo",
+    difficulty: "alto",
+    topic: "Probabilidad",
+    prompt:
+      "De 200 expedientes, 60 son de fiscalización y 140 de procedimientos sancionadores. Si se toman 2 al azar sin reemplazo, ¿cuál es la probabilidad de que ambos sean de fiscalización?",
+    options: ["0.089", "0.089 aprox.", "0.090 aprox.", "0.0889 aprox."],
+    correctIndex: 3,
+    explanation:
+      "P = (60/200) × (59/199) = 0.30 × 0.29648 ≈ 0.0889.",
+    trap: "Olvidar el 'sin reemplazo' y usar 0.30×0.30=0.09.",
+  },
+  {
+    id: "mat-006",
+    area: "matematicas",
+    type: "completamiento",
+    difficulty: "medio",
+    topic: "Razones",
+    prompt:
+      "Si 3 de cada 8 representantes votaron a favor, la razón de favor:contra es ____.",
+    options: ["3:5", "5:3", "3:8", "8:3"],
+    correctIndex: 0,
+    explanation: "3 a favor, 5 en contra (de 8); razón 3:5.",
+  },
+  {
+    id: "mat-007",
+    area: "matematicas",
+    type: "ordenamiento",
+    difficulty: "alto",
+    topic: "Orden numérico",
+    prompt: "Ordene de menor a mayor los siguientes porcentajes:",
+    items: ["3/8", "0.40", "37.5%", "2/5"],
+    correctOrder: [0, 2, 3, 1],
+    explanation:
+      "3/8 = 0.375 = 37.5% (son iguales, pero al ordenar se listan ambos). 2/5 = 0.40. Secuencia: 3/8, 37.5%, 2/5, 0.40.",
+    trap: "Notar que 3/8 y 37.5% son iguales; mantener orden estable.",
+  },
+  {
+    id: "mat-008",
+    area: "matematicas",
+    type: "directo",
+    difficulty: "medio",
+    topic: "Promedios ponderados",
+    prompt:
+      "Un candidato obtuvo 80 en examen teórico (peso 60%) y 70 en práctico (peso 40%). ¿Promedio ponderado?",
+    options: ["74", "75", "76", "78"],
+    correctIndex: 2,
+    explanation: "80×0.6 + 70×0.4 = 48 + 28 = 76.",
+  },
+  {
+    id: "mat-009",
+    area: "matematicas",
+    type: "directo",
+    difficulty: "experto",
+    topic: "Lógica cuantitativa",
+    prompt:
+      "En un órgano colegiado de 11 miembros se requieren 2/3 para aprobar una resolución. ¿Cuál es el mínimo entero de votos a favor?",
+    options: ["7", "8", "9", "10"],
+    correctIndex: 1,
+    explanation: "2/3 × 11 = 7.33; se redondea hacia arriba: 8 votos.",
+    trap: "Redondear a 7 en vez de al entero superior que cumple la fracción.",
+  },
+  {
+    id: "mat-010",
+    area: "matematicas",
+    type: "directo",
+    difficulty: "alto",
+    topic: "Variación porcentual",
+    prompt:
+      "El presupuesto pasó de $80M a $92M. ¿Variación porcentual?",
+    options: ["12%", "13%", "15%", "17%"],
+    correctIndex: 2,
+    explanation: "(92-80)/80 = 12/80 = 0.15 = 15%.",
+  },
+  {
+    id: "mat-011",
+    area: "matematicas",
+    type: "relacion",
+    difficulty: "medio",
+    topic: "Medidas de tendencia",
+    prompt: "Relacione cada medida con su definición:",
+    left: ["Media", "Mediana", "Moda", "Rango"],
+    right: [
+      "Valor más frecuente",
+      "Diferencia entre máximo y mínimo",
+      "Promedio aritmético",
+      "Valor central en datos ordenados",
+    ],
+    correctMap: [2, 3, 0, 1],
+    explanation:
+      "Media = promedio; mediana = central; moda = más frecuente; rango = máx-mín.",
+  },
+  {
+    id: "mat-012",
+    area: "matematicas",
+    type: "directo",
+    difficulty: "alto",
+    topic: "Interpretación de gráficas",
+    prompt:
+      "Una gráfica de barras muestra participación: 2018=63%, 2021=52%, 2024=61%. ¿Cuál enunciado es CORRECTO?",
+    options: [
+      "La participación creció de forma continua.",
+      "La caída 2018→2021 fue de 11 puntos porcentuales.",
+      "La participación 2024 superó a 2018.",
+      "No hay variación significativa.",
+    ],
+    correctIndex: 1,
+    explanation: "63 - 52 = 11 puntos porcentuales de caída.",
+    trap: "Confundir 'puntos porcentuales' con 'porcentaje de variación' (11/63 ≈ 17.5%).",
+  },
+  {
+    id: "mat-013",
+    area: "matematicas",
+    type: "directo",
+    difficulty: "experto",
+    topic: "Combinatoria",
+    prompt:
+      "¿De cuántas maneras se pueden elegir 3 consejeros de un grupo de 7 para una comisión?",
+    options: ["21", "35", "42", "210"],
+    correctIndex: 1,
+    explanation: "C(7,3) = 7!/(3!·4!) = 35.",
+    trap: "Usar permutaciones (210) cuando el orden no importa.",
+  },
+  {
+    id: "mat-014",
+    area: "matematicas",
+    type: "directo",
+    difficulty: "medio",
+    topic: "Álgebra básica",
+    prompt:
+      "Si 3x + 5 = 2x + 17, ¿cuánto vale x?",
+    options: ["6", "10", "12", "22"],
+    correctIndex: 2,
+    explanation: "3x - 2x = 17 - 5 → x = 12.",
+  },
+  {
+    id: "mat-015",
+    area: "matematicas",
+    type: "directo",
+    difficulty: "alto",
+    topic: "Sucesiones",
+    prompt:
+      "¿Cuál es el siguiente término? 2, 6, 12, 20, 30, ...",
+    options: ["36", "40", "42", "44"],
+    correctIndex: 2,
+    explanation:
+      "Diferencias: 4, 6, 8, 10, 12 → siguiente término = 30 + 12 = 42.",
+  },
+];
