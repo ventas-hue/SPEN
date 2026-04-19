@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #0b0d12;
+  --foreground: #e8ecf6;
+}
+
+html,
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-feature-settings: "cv02", "cv03", "cv04";
+  min-height: 100vh;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(8px);
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg bg-ine-500 px-4 py-2 font-semibold text-white transition hover:bg-ine-600 disabled:opacity-40 disabled:cursor-not-allowed;
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg border border-white/10 bg-white/5 px-4 py-2 font-medium text-white/90 transition hover:bg-white/10;
+}
+
+.btn-ghost {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-white/70 transition hover:text-white hover:bg-white/5;
+}
+
+.card {
+  @apply rounded-xl border border-white/8 bg-white/[0.03] p-5;
+}
+
+.option-btn {
+  @apply w-full text-left rounded-lg border border-white/10 bg-white/[0.02] px-4 py-3 transition hover:border-accent-400/60 hover:bg-white/[0.05];
+}
+
+.option-btn.selected {
+  @apply border-accent-400 bg-accent-400/10;
+}
+
+.option-btn.correct {
+  @apply border-emerald-400 bg-emerald-400/10;
+}
+
+.option-btn.incorrect {
+  @apply border-rose-400 bg-rose-400/10;
+}
+
+.option-btn.disabled {
+  @apply cursor-not-allowed opacity-90;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
