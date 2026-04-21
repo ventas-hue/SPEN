@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { Question } from "../lib/types";
 import { labelArea } from "../lib/adaptive";
 
@@ -10,7 +10,9 @@ type Props = {
   total: number;
   revealAfterAnswer: boolean;
   onAnswer: (correct: boolean, answer: unknown) => void;
-  timePressure?: boolean;
+  defaultAnswer?: { selected?: number; order?: number[]; matches?: number[] };
+  showConfidence?: boolean;
+  onConfidence?: (confident: boolean) => void;
 };
 
 export function QuestionCard({
@@ -19,19 +21,31 @@ export function QuestionCard({
   total,
   revealAfterAnswer,
   onAnswer,
+  defaultAnswer,
+  showConfidence = false,
+  onConfidence,
 }: Props) {
   const [answered, setAnswered] = useState(false);
-  const [selected, setSelected] = useState<number | null>(null);
+  const [selected, setSelected] = useState<number | null>(
+    defaultAnswer?.selected ?? null,
+  );
   const [order, setOrder] = useState<number[]>(() =>
-    question.type === "ordenamiento"
+    defaultAnswer?.order && question.type === "ordenamiento"
+      ? defaultAnswer.order
+      : question.type === "ordenamiento"
       ? shuffleIdx(question.items.length)
       : [],
   );
   const [matches, setMatches] = useState<number[]>(() =>
-    question.type === "relacion" ? question.left.map(() => -1) : [],
+    defaultAnswer?.matches && question.type === "relacion"
+      ? defaultAnswer.matches
+      : question.type === "relacion"
+      ? question.left.map(() => -1)
+      : [],
   );
 
-  const isDirect = question.type === "directo" || question.type === "completamiento";
+  const isDirect =
+    question.type === "directo" || question.type === "completamiento";
   const isOrder = question.type === "ordenamiento";
   const isMatch = question.type === "relacion";
 
@@ -39,7 +53,8 @@ export function QuestionCard({
     if (!isMatch) return [];
     const idx = shuffleIdx(question.right.length);
     return idx.map((i) => ({ label: question.right[i], originalIndex: i }));
-  }, [question, isMatch]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [question.id]);
 
   function submitDirect(i: number) {
     if (answered) return;
@@ -54,9 +69,7 @@ export function QuestionCard({
     const correct =
       isOrder &&
       order.length === (question as any).correctOrder.length &&
-      order.every(
-        (v, idx) => v === (question as any).correctOrder[idx],
-      );
+      order.every((v, idx) => v === (question as any).correctOrder[idx]);
     setAnswered(true);
     onAnswer(!!correct, order);
   }
@@ -69,6 +82,51 @@ export function QuestionCard({
     setAnswered(true);
     onAnswer(!!correct, matches);
   }
+
+  // Keyboard shortcuts: 1-4 or A-D for direct/completamiento, Enter for order/match
+  useEffect(() => {
+    if (answered) return;
+    function onKey(e: KeyboardEvent) {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.tagName === "SELECT")
+      ) {
+        return;
+      }
+      if (isDirect) {
+        const opts = (question as any).options as string[];
+        const k = e.key.toLowerCase();
+        const num = parseInt(k, 10);
+        if (!isNaN(num) && num >= 1 && num <= opts.length) {
+          e.preventDefault();
+          submitDirect(num - 1);
+          return;
+        }
+        const code = k.charCodeAt(0);
+        const aCode = "a".charCodeAt(0);
+        if (code >= aCode && code < aCode + opts.length) {
+          e.preventDefault();
+          submitDirect(code - aCode);
+          return;
+        }
+      }
+      if (isOrder && e.key === "Enter") {
+        e.preventDefault();
+        submitOrder();
+      }
+      if (isMatch && e.key === "Enter" && matches.every((m) => m !== -1)) {
+        e.preventDefault();
+        submitMatch();
+      }
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [answered, question.id, order, matches]);
 
   return (
     <div className="card">
@@ -108,6 +166,7 @@ export function QuestionCard({
                 onClick={() => submitDirect(i)}
                 className={cls}
                 disabled={answered}
+                aria-label={`Opción ${String.fromCharCode(65 + i)}`}
               >
                 <span className="mr-2 font-mono text-white/50">
                   {String.fromCharCode(65 + i)}.
@@ -116,25 +175,44 @@ export function QuestionCard({
               </button>
             );
           })}
+          {!answered && (
+            <div className="mt-1 text-[11px] text-white/40">
+              Atajos: presiona{" "}
+              <kbd className="rounded bg-white/10 px-1">1</kbd>–
+              <kbd className="rounded bg-white/10 px-1">
+                {(question as any).options.length}
+              </kbd>{" "}
+              o <kbd className="rounded bg-white/10 px-1">A</kbd>–
+              <kbd className="rounded bg-white/10 px-1">
+                {String.fromCharCode(64 + (question as any).options.length)}
+              </kbd>
+            </div>
+          )}
         </div>
       )}
 
       {isOrder && (
         <div className="flex flex-col gap-2">
           <p className="text-sm text-white/60">
-            Reordena arrastrando con los botones ↑ ↓.
+            Reordena con las flechas ↑ ↓. Presiona{" "}
+            <kbd className="rounded bg-white/10 px-1">Enter</kbd> para enviar.
           </p>
           {order.map((origIdx, pos) => (
             <div
               key={pos}
               className="flex items-center gap-2 rounded-lg border border-white/10 bg-white/[0.02] px-3 py-2"
             >
-              <span className="font-mono text-xs text-white/40">{pos + 1}.</span>
-              <span className="flex-1 text-sm">{(question as any).items[origIdx]}</span>
+              <span className="font-mono text-xs text-white/40">
+                {pos + 1}.
+              </span>
+              <span className="flex-1 text-sm">
+                {(question as any).items[origIdx]}
+              </span>
               <button
                 className="btn-ghost px-2 py-1 text-sm"
                 onClick={() => moveItem(pos, -1, setOrder)}
                 disabled={answered || pos === 0}
+                aria-label="Subir"
               >
                 ↑
               </button>
@@ -142,13 +220,17 @@ export function QuestionCard({
                 className="btn-ghost px-2 py-1 text-sm"
                 onClick={() => moveItem(pos, +1, setOrder)}
                 disabled={answered || pos === order.length - 1}
+                aria-label="Bajar"
               >
                 ↓
               </button>
             </div>
           ))}
           {!answered && (
-            <button className="btn-primary mt-2 self-start" onClick={submitOrder}>
+            <button
+              className="btn-primary mt-2 self-start"
+              onClick={submitOrder}
+            >
               Enviar orden
             </button>
           )}
@@ -199,6 +281,24 @@ export function QuestionCard({
               Enviar relación
             </button>
           )}
+        </div>
+      )}
+
+      {showConfidence && answered && onConfidence && (
+        <div className="mt-4 flex items-center gap-2 text-xs text-white/60">
+          <span>Confianza:</span>
+          <button
+            className="rounded-md border border-emerald-400/30 bg-emerald-400/10 px-2 py-1 text-emerald-300 hover:bg-emerald-400/20"
+            onClick={() => onConfidence(true)}
+          >
+            Seguro
+          </button>
+          <button
+            className="rounded-md border border-amber-400/30 bg-amber-400/10 px-2 py-1 text-amber-300 hover:bg-amber-400/20"
+            onClick={() => onConfidence(false)}
+          >
+            No seguro
+          </button>
         </div>
       )}
 

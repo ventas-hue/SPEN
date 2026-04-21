@@ -273,4 +273,228 @@ export const lenguaje: Question[] = [
       "'Perfecto' = reúne elementos de validez. 'Eficaz' = produce efectos. Un acto puede ser perfecto sin ser aún eficaz.",
     trap: "Confundir validez con eficacia.",
   },
+  {
+    id: "len-016",
+    area: "lenguaje",
+    type: "directo",
+    difficulty: "medio",
+    topic: "Idea principal",
+    prompt:
+      "Texto: 'El principio de máxima publicidad no es absoluto; admite excepciones fundadas en protección de datos personales y seguridad nacional.' ¿Cuál es la idea principal?",
+    options: [
+      "La máxima publicidad no tiene excepciones.",
+      "Existen excepciones legítimas al principio de máxima publicidad.",
+      "La protección de datos es más importante que la transparencia.",
+      "La seguridad nacional prohíbe toda información pública.",
+    ],
+    correctIndex: 1,
+    explanation:
+      "La tesis central es que el principio admite excepciones, no que se niegue ni que una excepción domine sobre la regla.",
+    trap: "Opciones absolutistas o que jerarquizan sin base son incorrectas.",
+  },
+  {
+    id: "len-017",
+    area: "lenguaje",
+    type: "completamiento",
+    difficulty: "medio",
+    topic: "Conectores",
+    prompt:
+      "La autoridad notificó al sujeto obligado; _____, éste no presentó alegatos _____ feneció el plazo.",
+    options: [
+      "sin embargo / antes de que",
+      "por lo tanto / cuando",
+      "no obstante / una vez que",
+      "además / mientras",
+    ],
+    correctIndex: 2,
+    explanation:
+      "'No obstante' expresa contraste con la notificación; 'una vez que' indica el momento posterior al fenecimiento.",
+  },
+  {
+    id: "len-018",
+    area: "lenguaje",
+    type: "directo",
+    difficulty: "alto",
+    topic: "Sinónimos jurídicos",
+    prompt:
+      "En materia sancionadora, 'conducta culposa' se acerca más al significado de:",
+    options: [
+      "Acción con intención deliberada.",
+      "Acción negligente sin intención dolosa.",
+      "Omisión justificada.",
+      "Falta leve automáticamente excusable.",
+    ],
+    correctIndex: 1,
+    explanation:
+      "La culpa (sin dolo) se caracteriza por negligencia, imprudencia o falta de cuidado exigible.",
+  },
+  {
+    id: "len-019",
+    area: "lenguaje",
+    type: "ordenamiento",
+    difficulty: "alto",
+    topic: "Estructura de resolución",
+    prompt:
+      "Ordena las partes típicas de una resolución del Consejo General:",
+    items: [
+      "Resolutivos",
+      "Considerandos",
+      "Antecedentes",
+      "Proemio",
+    ],
+    correctOrder: [3, 2, 1, 0],
+    explanation:
+      "Proemio (identificación) → Antecedentes (hechos) → Considerandos (argumentación jurídica) → Resolutivos (decisiones).",
+  },
+  {
+    id: "len-020",
+    area: "lenguaje",
+    type: "directo",
+    difficulty: "medio",
+    topic: "Inferencia",
+    prompt:
+      "Un acuerdo señala: 'La omisión reiterada de reportar será considerada conducta agravada.' ¿Qué se infiere?",
+    options: [
+      "Una sola omisión ya es grave.",
+      "La reiteración es factor agravante, no la omisión aislada.",
+      "No se sanciona la omisión si es ocasional.",
+      "Las omisiones nunca son relevantes.",
+    ],
+    correctIndex: 1,
+    explanation:
+      "La clave es 'reiterada': la agravación se condiciona a la repetición. No se afirma que la omisión aislada quede exenta.",
+    trap: "Confundir 'agravada por reiteración' con 'siempre grave' o 'no sancionable'.",
+  },
+  {
+    id: "len-021",
+    area: "lenguaje",
+    type: "relacion",
+    difficulty: "alto",
+    topic: "Términos del debido proceso",
+    prompt: "Relaciona cada término con su definición:",
+    left: [
+      "Legalidad",
+      "Motivación",
+      "Congruencia",
+      "Exhaustividad",
+    ],
+    right: [
+      "Estudio de todos los agravios y pruebas ofrecidos",
+      "Fundamento en norma aplicable",
+      "Correspondencia entre lo pedido y lo resuelto",
+      "Expresión de razones que soportan la decisión",
+    ],
+    correctMap: [1, 3, 2, 0],
+    explanation:
+      "Legalidad→norma; Motivación→razones; Congruencia→lo pedido y resuelto; Exhaustividad→estudio integral.",
+  },
+  {
+    id: "len-022",
+    area: "lenguaje",
+    type: "directo",
+    difficulty: "experto",
+    topic: "Interpretación sistemática",
+    prompt:
+      "'La norma debe leerse en conjunto con los principios constitucionales y convencionales.' Esto describe:",
+    options: [
+      "Interpretación literal.",
+      "Interpretación sistemática y conforme.",
+      "Analogía in malam partem.",
+      "Discrecionalidad absoluta del juzgador.",
+    ],
+    correctIndex: 1,
+    explanation:
+      "Interpretación sistemática y conforme integra el texto con principios constitucionales y tratados (control convencional ex officio).",
+  },
+  {
+    id: "len-023",
+    area: "lenguaje",
+    type: "directo",
+    difficulty: "medio",
+    topic: "Falacias",
+    prompt:
+      "Afirmar que una sanción es justa 'porque siempre se ha aplicado así' constituye:",
+    options: [
+      "Argumento de autoridad válido.",
+      "Falacia ad traditionem (apelación a la tradición).",
+      "Razonamiento jurídico impecable.",
+      "Aplicación del principio pro persona.",
+    ],
+    correctIndex: 1,
+    explanation:
+      "La falacia ad traditionem justifica por mera costumbre, sin valorar fundamento actual.",
+  },
+  {
+    id: "len-024",
+    area: "lenguaje",
+    type: "completamiento",
+    difficulty: "alto",
+    topic: "Concordancia",
+    prompt:
+      "Los sujetos obligados _____ presentar informes y _____ con la normativa aplicable.",
+    options: [
+      "debe / cumplir",
+      "deben / cumplir",
+      "deben / cumple",
+      "debe / cumplen",
+    ],
+    correctIndex: 1,
+    explanation:
+      "Plural ('sujetos obligados') requiere 'deben'; el infinitivo 'cumplir' enlaza con 'deben'.",
+  },
+  {
+    id: "len-025",
+    area: "lenguaje",
+    type: "directo",
+    difficulty: "experto",
+    topic: "Precisión",
+    prompt:
+      "La palabra 'prescripción' en derecho electoral sancionador refiere a:",
+    options: [
+      "Adquisición de un derecho por posesión.",
+      "Extinción de la facultad sancionadora por el transcurso del tiempo.",
+      "Recomendación médica obligatoria.",
+      "Plazo para presentar una queja constitucional.",
+    ],
+    correctIndex: 1,
+    explanation:
+      "En derecho sancionador, prescripción = extinción de la facultad por tiempo; no confundir con prescripción adquisitiva civil.",
+    trap: "El distractor 0 es el significado civil; no aplica en materia sancionadora.",
+  },
+  {
+    id: "len-026",
+    area: "lenguaje",
+    type: "directo",
+    difficulty: "medio",
+    topic: "Lectura estratégica",
+    prompt:
+      "Cuando un reactivo usa 'EXCEPTO', el candidato debe:",
+    options: [
+      "Elegir la opción verdadera.",
+      "Elegir la opción que NO pertenece al conjunto afirmado.",
+      "Responder la primera opción siempre.",
+      "Dejar en blanco.",
+    ],
+    correctIndex: 1,
+    explanation:
+      "'Excepto' invierte la lógica: se busca la opción falsa o la que no encaja.",
+  },
+  {
+    id: "len-027",
+    area: "lenguaje",
+    type: "directo",
+    difficulty: "alto",
+    topic: "Analogía",
+    prompt:
+      "Argumento: 'Así como una multa busca desincentivar, la amonestación pública busca disuadir.' Esto es:",
+    options: [
+      "Petición de principio.",
+      "Razonamiento analógico.",
+      "Falacia ad hominem.",
+      "Silogismo categórico.",
+    ],
+    correctIndex: 1,
+    explanation:
+      "Compara dos sanciones con función similar (disuasiva) — razonamiento por analogía.",
+  },
 ];

@@ -282,4 +282,189 @@ export const sistema: Question[] = [
     explanation:
       "Art. 225 LGIPE: (1) Preparación de la elección; (2) Jornada electoral; (3) Resultados y declaraciones de validez; (4) Dictamen y declaraciones de validez de la elección y de Presidente electo.",
   },
+  {
+    id: "sis-016",
+    area: "sistema_electoral",
+    type: "directo",
+    difficulty: "medio",
+    topic: "TEPJF",
+    prompt:
+      "El TEPJF es:",
+    options: [
+      "Un órgano del Poder Ejecutivo federal.",
+      "La máxima autoridad jurisdiccional en materia electoral y órgano especializado del Poder Judicial de la Federación.",
+      "Un órgano autónomo desvinculado del Poder Judicial.",
+      "Dependencia administrativa del INE.",
+    ],
+    correctIndex: 1,
+    explanation:
+      "Art. 99 CPEUM: el TEPJF es órgano especializado del PJF y máxima autoridad jurisdiccional electoral.",
+  },
+  {
+    id: "sis-017",
+    area: "sistema_electoral",
+    type: "directo",
+    difficulty: "alto",
+    topic: "Nacionalidad de candidaturas",
+    prompt:
+      "Para ser diputado federal se requiere, entre otros:",
+    options: [
+      "Ser ciudadano mexicano por nacimiento, en ejercicio de sus derechos.",
+      "Ser mayor de 35 años.",
+      "Haber sido funcionario del INE.",
+      "Poseer propiedad raíz en el distrito.",
+    ],
+    correctIndex: 0,
+    explanation:
+      "Art. 55 CPEUM: ciudadano mexicano por nacimiento, en ejercicio de sus derechos; 21 años cumplidos; originario/residente del distrito, entre otros.",
+  },
+  {
+    id: "sis-018",
+    area: "sistema_electoral",
+    type: "relacion",
+    difficulty: "experto",
+    topic: "Medios de impugnación",
+    prompt:
+      "Relaciona cada medio con su objeto principal:",
+    left: [
+      "Recurso de Revisión (RRV)",
+      "Recurso de Apelación (RAP)",
+      "Juicio de Inconformidad (JIN)",
+      "Juicio de Revisión Constitucional (JRC)",
+    ],
+    right: [
+      "Impugnar actos definitivos de autoridades electorales locales",
+      "Controvertir actos administrativos del INE/órganos subordinados",
+      "Impugnar resultados de cómputos y constancias de mayoría",
+      "Revisar actos y resoluciones del INE ante Sala Superior/Regionales",
+    ],
+    correctMap: [1, 3, 2, 0],
+    explanation:
+      "RRV→actos administrativos INE; RAP→Sala para revisar INE; JIN→resultados/cómputos; JRC→autoridades locales.",
+  },
+  {
+    id: "sis-019",
+    area: "sistema_electoral",
+    type: "directo",
+    difficulty: "alto",
+    topic: "Financiamiento",
+    prompt:
+      "Los partidos políticos nacionales tienen acceso permanente a tiempos del Estado en radio y televisión:",
+    options: [
+      "Administrados por el INE como única autoridad.",
+      "Administrados por la Secretaría de Gobernación.",
+      "Por contratación directa en medios privados.",
+      "Sólo en periodo de jornada electoral.",
+    ],
+    correctIndex: 0,
+    explanation:
+      "Art. 41 base III CPEUM: el INE es autoridad única en administración de tiempos oficiales.",
+  },
+  {
+    id: "sis-020",
+    area: "sistema_electoral",
+    type: "directo",
+    difficulty: "medio",
+    topic: "Derechos políticos",
+    prompt:
+      "El art. 35 constitucional reconoce, entre otros:",
+    options: [
+      "Votar, ser votado, asociarse con fines políticos, participación en consulta popular y revocación de mandato.",
+      "Sólo votar en elecciones federales.",
+      "Ser votado sólo si se es militante activo.",
+      "Derecho a la propiedad como requisito político.",
+    ],
+    correctIndex: 0,
+    explanation:
+      "Catálogo del art. 35: votar, ser votado, asociarse, consulta popular, iniciar leyes, revocación de mandato, etc.",
+  },
+  {
+    id: "sis-021",
+    area: "sistema_electoral",
+    type: "ordenamiento",
+    difficulty: "alto",
+    topic: "Jornada electoral",
+    prompt:
+      "Ordena las etapas de la jornada electoral:",
+    items: [
+      "Conteo y llenado de actas",
+      "Instalación de la casilla",
+      "Cierre de la votación",
+      "Votación",
+    ],
+    correctOrder: [1, 3, 2, 0],
+    explanation:
+      "Instalación → votación → cierre → conteo/actas (art. 273-290 LGIPE).",
+  },
+  {
+    id: "sis-022",
+    area: "sistema_electoral",
+    type: "directo",
+    difficulty: "experto",
+    topic: "Integración de cámaras",
+    prompt:
+      "La Cámara de Diputados federal se integra por:",
+    options: [
+      "300 diputados de mayoría relativa y 200 de representación proporcional.",
+      "500 diputados de mayoría relativa.",
+      "200 diputados de mayoría y 300 de RP.",
+      "128 diputados.",
+    ],
+    correctIndex: 0,
+    explanation: "Art. 52 CPEUM: 300 MR + 200 RP = 500 diputados.",
+  },
+  {
+    id: "sis-023",
+    area: "sistema_electoral",
+    type: "directo",
+    difficulty: "medio",
+    topic: "Partidos políticos",
+    prompt:
+      "Para conservar el registro nacional, un partido político debe obtener, en la elección federal ordinaria:",
+    options: [
+      "Al menos 3% de la votación válida emitida.",
+      "Al menos 10% de la votación total.",
+      "Mínimo 50 mil militantes.",
+      "Un diputado de mayoría.",
+    ],
+    correctIndex: 0,
+    explanation:
+      "Art. 41 base I CPEUM y LGPP: 3% de la votación válida emitida para cualquiera de las elecciones federales.",
+  },
+  {
+    id: "sis-024",
+    area: "sistema_electoral",
+    type: "directo",
+    difficulty: "alto",
+    topic: "INE y OPLE",
+    prompt:
+      "La facultad de atracción del INE respecto a elecciones locales procede:",
+    options: [
+      "Cuando lo solicita cualquier partido.",
+      "Por causas graves y excepcionales conforme a la LGIPE, con aprobación calificada.",
+      "Automáticamente en cada elección local.",
+      "Sólo a petición del TEPJF.",
+    ],
+    correctIndex: 1,
+    explanation:
+      "Art. 120 LGIPE: causas excepcionales y gravedad; requiere mayoría calificada del Consejo General.",
+  },
+  {
+    id: "sis-025",
+    area: "sistema_electoral",
+    type: "completamiento",
+    difficulty: "experto",
+    topic: "Calificación presidencial",
+    prompt:
+      "La calificación de la elección presidencial corresponde a _____, quien emite _____ .",
+    options: [
+      "el INE / declaratoria de mayoría",
+      "la Sala Superior del TEPJF / cómputo final, declaración de validez y de Presidente electo",
+      "la Cámara de Diputados / decreto de toma de protesta",
+      "la SCJN / sentencia de amparo",
+    ],
+    correctIndex: 1,
+    explanation:
+      "Art. 99 CPEUM: Sala Superior realiza cómputo final y hace las declaraciones de validez y de Presidente electo.",
+  },
 ];

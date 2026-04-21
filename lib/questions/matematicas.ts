@@ -203,4 +203,137 @@ export const matematicas: Question[] = [
     explanation:
       "Diferencias: 4, 6, 8, 10, 12 → siguiente término = 30 + 12 = 42.",
   },
+  {
+    id: "mat-016",
+    area: "matematicas",
+    type: "directo",
+    difficulty: "medio",
+    topic: "Porcentajes",
+    prompt:
+      "Un partido reportó $1,200,000 en gastos y la auditoría detecta $180,000 observados. ¿Qué % del reportado están observados?",
+    options: ["12%", "15%", "18%", "20%"],
+    correctIndex: 1,
+    explanation: "180,000/1,200,000 = 0.15 = 15%.",
+  },
+  {
+    id: "mat-017",
+    area: "matematicas",
+    type: "directo",
+    difficulty: "alto",
+    topic: "Regla de tres compuesta",
+    prompt:
+      "Si 4 auditores revisan 80 expedientes en 5 días, ¿cuántos días tardarán 6 auditores en revisar 120 expedientes?",
+    options: ["4 días", "5 días", "6 días", "7 días"],
+    correctIndex: 1,
+    explanation:
+      "Productividad = 80/(4×5) = 4 exp/aud-día. Para 120 exp/6 aud: 120/(6×4) = 5 días.",
+  },
+  {
+    id: "mat-018",
+    area: "matematicas",
+    type: "directo",
+    difficulty: "experto",
+    topic: "Probabilidad",
+    prompt:
+      "En una muestra de 50 expedientes, 40 pasan verificación. ¿Cuál es la probabilidad de que 2 seleccionados al azar sin reemplazo pasen ambos?",
+    options: ["0.637", "0.64", "0.80", "0.70"],
+    correctIndex: 0,
+    explanation: "P = (40/50) × (39/49) = 0.8 × 0.7959 ≈ 0.637.",
+  },
+  {
+    id: "mat-019",
+    area: "matematicas",
+    type: "completamiento",
+    difficulty: "medio",
+    topic: "Proporciones",
+    prompt:
+      "Si el tope es $T y el gasto reportado es 0.85T con omisión de 0.22T, el total real equivale a _____.",
+    options: ["0.63T", "1.07T", "1.22T", "0.93T"],
+    correctIndex: 1,
+    explanation: "0.85T + 0.22T = 1.07T (rebasa el tope en 7%).",
+  },
+  {
+    id: "mat-020",
+    area: "matematicas",
+    type: "directo",
+    difficulty: "alto",
+    topic: "Estadística",
+    prompt:
+      "La mediana de los montos (en miles): 12, 15, 18, 22, 25, 30, 35 es:",
+    options: ["18", "22", "25", "24.4"],
+    correctIndex: 1,
+    explanation: "Con 7 datos ordenados, la mediana es el 4.º: 22.",
+  },
+  {
+    id: "mat-021",
+    area: "matematicas",
+    type: "directo",
+    difficulty: "medio",
+    topic: "Porcentaje inverso",
+    prompt:
+      "El gasto observado de $450,000 corresponde al 12% del gasto total. ¿Cuál es el total?",
+    options: [
+      "$3,750,000",
+      "$3,550,000",
+      "$4,200,000",
+      "$54,000",
+    ],
+    correctIndex: 0,
+    explanation: "450,000 / 0.12 = 3,750,000.",
+  },
+  {
+    id: "mat-022",
+    area: "matematicas",
+    type: "directo",
+    difficulty: "experto",
+    topic: "Combinatoria",
+    prompt:
+      "¿De cuántas formas pueden ordenarse 4 recursos de impugnación si uno debe ir primero y otro último?",
+    options: ["4", "2", "8", "24"],
+    correctIndex: 1,
+    explanation:
+      "Fijos: primero y último (1 forma cada uno). Intermedios: 2! = 2.",
+  },
+  {
+    id: "mat-023",
+    area: "matematicas",
+    type: "directo",
+    difficulty: "alto",
+    topic: "Interés y montos",
+    prompt:
+      "Un partido recibe $10,000,000 anuales de prerrogativas. ¿A cuánto asciende por trimestre (prorrateo lineal)?",
+    options: [
+      "$833,333",
+      "$2,500,000",
+      "$1,500,000",
+      "$3,333,333",
+    ],
+    correctIndex: 1,
+    explanation: "10,000,000 / 4 = 2,500,000 por trimestre.",
+  },
+  {
+    id: "mat-024",
+    area: "matematicas",
+    type: "directo",
+    difficulty: "medio",
+    topic: "Proporción directa",
+    prompt:
+      "Si el 15% de 2,400 expedientes presenta observación, ¿cuántos están observados?",
+    options: ["360", "240", "300", "400"],
+    correctIndex: 0,
+    explanation: "2,400 × 0.15 = 360.",
+  },
+  {
+    id: "mat-025",
+    area: "matematicas",
+    type: "directo",
+    difficulty: "experto",
+    topic: "Razonamiento lógico",
+    prompt:
+      "En un conjunto de 100 quejas: 60 son fiscalización, 40 son PES, 25 son ambas. ¿Cuántas son sólo fiscalización?",
+    options: ["35", "60", "40", "15"],
+    correctIndex: 0,
+    explanation:
+      "Sólo fiscalización = 60 − 25 (intersección) = 35.",
+  },
 ];

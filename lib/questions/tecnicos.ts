@@ -305,4 +305,265 @@ export const tecnicos: Question[] = [
       "Se observa el monto específico, se garantiza audiencia y, de no subsanarse, se individualiza la sanción. La remisión penal procede sólo si hay elementos delictivos configurados.",
     trap: "Extender la sanción a la totalidad o saltarse la garantía de audiencia.",
   },
+  {
+    id: "tec-017",
+    area: "tecnicos",
+    type: "directo",
+    difficulty: "alto",
+    topic: "Financiamiento público",
+    prompt:
+      "El financiamiento público de los partidos políticos nacionales se integra principalmente por:",
+    options: [
+      "Actividades ordinarias permanentes, gastos de campaña y actividades específicas.",
+      "Sólo aportaciones de simpatizantes.",
+      "Financiamiento privado y cuotas de militantes únicamente.",
+      "Transferencias únicas del Poder Ejecutivo.",
+    ],
+    correctIndex: 0,
+    explanation:
+      "Art. 41 CPEUM y LGPP: la prerrogativa pública se distribuye entre actividades ordinarias, gastos de campaña y actividades específicas.",
+  },
+  {
+    id: "tec-018",
+    area: "tecnicos",
+    type: "directo",
+    difficulty: "experto",
+    topic: "Aportaciones prohibidas",
+    prompt:
+      "Una empresa mercantil realiza una aportación de $200,000 a un candidato. La consecuencia jurídica correcta es:",
+    options: [
+      "Reconocer el ingreso y reportarlo en el SIF.",
+      "Rechazar la aportación: es una fuente prohibida y genera sanción al sujeto obligado.",
+      "Reclasificarla como aportación de simpatizante si la empresa emite comprobante.",
+      "Aceptarla si el monto está por debajo del tope individual.",
+    ],
+    correctIndex: 1,
+    explanation:
+      "El art. 54 LGPP prohíbe aportaciones de personas morales mercantiles. Es fuente prohibida; procede no recibirla y, de haberlo hecho, sanción.",
+    trap: "Distractores sugieren vías para 'legalizar' la aportación cuando está prohibida de origen.",
+  },
+  {
+    id: "tec-019",
+    area: "tecnicos",
+    type: "completamiento",
+    difficulty: "alto",
+    topic: "Quejas y denuncias",
+    prompt:
+      "La queja en materia de fiscalización debe presentarse por _____ , con identificación del quejoso y _____ que permita la identificación de hechos.",
+    options: [
+      "escrito / narración clara y circunstanciada",
+      "comparecencia / opinión subjetiva",
+      "mensaje anónimo / rumor",
+      "redes sociales / captura sin contexto",
+    ],
+    correctIndex: 0,
+    explanation:
+      "Reglamento de Procedimientos Sancionadores en Materia de Fiscalización: escrito, con identificación y hechos claros.",
+  },
+  {
+    id: "tec-020",
+    area: "tecnicos",
+    type: "relacion",
+    difficulty: "experto",
+    topic: "Medios probatorios",
+    prompt:
+      "Relaciona el medio probatorio con su clasificación en materia electoral:",
+    left: [
+      "Acta circunstanciada de oficialía electoral",
+      "Inspección ocular",
+      "Testimonial",
+      "Documento privado",
+    ],
+    right: [
+      "Prueba técnica o de testimonio individual",
+      "Prueba con valor pleno (pública)",
+      "Prueba documental de particular sujeta a valoración",
+      "Prueba realizada por autoridad para constatar hechos",
+    ],
+    correctMap: [1, 3, 0, 2],
+    explanation:
+      "Oficialía → pública; Inspección → verificación de hechos por autoridad; Testimonial → prueba individual sujeta a adminiculación; Doc. privado → valoración.",
+  },
+  {
+    id: "tec-021",
+    area: "tecnicos",
+    type: "directo",
+    difficulty: "alto",
+    topic: "Nulidad determinante",
+    prompt:
+      "Para declarar nulidad de una elección por rebase de tope, además del umbral, se requiere que la irregularidad sea:",
+    options: [
+      "Determinante para el resultado.",
+      "Confesada por el candidato.",
+      "Cuantificada por un perito privado.",
+      "Aceptada por todos los partidos.",
+    ],
+    correctIndex: 0,
+    explanation:
+      "La determinancia es elemento esencial: la infracción debe incidir en el resultado (art. 41 base VI y jurisprudencia).",
+  },
+  {
+    id: "tec-022",
+    area: "tecnicos",
+    type: "directo",
+    difficulty: "medio",
+    topic: "Prorrateo de gastos",
+    prompt:
+      "En campañas concurrentes (federal y local), los gastos compartidos (como propaganda con varios candidatos) deben:",
+    options: [
+      "Asignarse al candidato más visible.",
+      "Prorratearse conforme a las reglas del Reglamento de Fiscalización.",
+      "No reportarse en el SIF.",
+      "Dividirse 50/50 siempre entre federal y local.",
+    ],
+    correctIndex: 1,
+    explanation:
+      "El Reglamento prevé criterios de prorrateo (beneficio, ámbito, proporcionalidad); no es arbitrario ni se exime de reporte.",
+  },
+  {
+    id: "tec-023",
+    area: "tecnicos",
+    type: "ordenamiento",
+    difficulty: "experto",
+    topic: "Procedimiento Especial Sancionador",
+    prompt:
+      "Ordena las fases del Procedimiento Especial Sancionador (PES):",
+    items: [
+      "Remisión al TEPJF (Sala Regional Especializada) para resolución",
+      "Recepción e integración por la autoridad instructora",
+      "Análisis de medidas cautelares por la Comisión de Quejas",
+      "Queja o denuncia",
+      "Audiencia de pruebas y alegatos",
+    ],
+    correctOrder: [3, 1, 2, 4, 0],
+    explanation:
+      "Denuncia → integración → medidas cautelares → audiencia de pruebas y alegatos → remisión a Sala Especializada para resolución.",
+  },
+  {
+    id: "tec-024",
+    area: "tecnicos",
+    type: "directo",
+    difficulty: "experto",
+    topic: "Responsabilidad solidaria",
+    prompt:
+      "Un candidato excede el tope y oculta gastos al partido. En términos de fiscalización:",
+    options: [
+      "Sólo el candidato responde: el partido queda exento.",
+      "El partido responde por sí y solidariamente por los actos del candidato en campaña.",
+      "La responsabilidad se asigna al tesorero personal del candidato.",
+      "No hay responsabilidad porque el partido desconocía los hechos.",
+    ],
+    correctIndex: 1,
+    explanation:
+      "La doctrina y el Reglamento reconocen la responsabilidad del partido por los actos de campaña de sus candidatos (deber de vigilar).",
+    trap: "El desconocimiento no exime; el partido tiene deber de vigilancia y control interno.",
+  },
+  {
+    id: "tec-025",
+    area: "tecnicos",
+    type: "directo",
+    difficulty: "alto",
+    topic: "Garantía de audiencia",
+    prompt:
+      "En los oficios de errores y omisiones, la UTF otorga al sujeto obligado:",
+    options: [
+      "Plazo perentorio para aclarar, subsanar u ofrecer documentación.",
+      "Notificación de sanción definitiva.",
+      "Emplazamiento penal inmediato.",
+      "Clausura de sus cuentas bancarias.",
+    ],
+    correctIndex: 0,
+    explanation:
+      "La fase de garantía de audiencia permite aclarar y presentar documentación antes del dictamen definitivo.",
+  },
+  {
+    id: "tec-026",
+    area: "tecnicos",
+    type: "completamiento",
+    difficulty: "experto",
+    topic: "Principio de tipicidad",
+    prompt:
+      "El principio de _____ exige que la conducta sancionable y la sanción estén previstas previamente en norma, evitando aplicación _____ .",
+    options: [
+      "oportunidad / directa",
+      "tipicidad / analógica o extensiva",
+      "publicidad / restrictiva",
+      "buena fe / de oficio",
+    ],
+    correctIndex: 1,
+    explanation:
+      "Tipicidad: lex certa; no se aplica por analogía para crear infracciones o sanciones.",
+  },
+  {
+    id: "tec-027",
+    area: "tecnicos",
+    type: "directo",
+    difficulty: "medio",
+    topic: "Presunción de inocencia",
+    prompt:
+      "En el procedimiento sancionador electoral, la presunción de inocencia implica que:",
+    options: [
+      "La autoridad debe acreditar la responsabilidad con pruebas idóneas.",
+      "El denunciado debe demostrar que no cometió la conducta.",
+      "La denuncia por sí sola prueba la infracción.",
+      "La autoridad puede presumir la culpa por cargo público.",
+    ],
+    correctIndex: 0,
+    explanation:
+      "La carga probatoria recae en quien acusa; la duda razonable favorece al presunto responsable.",
+  },
+  {
+    id: "tec-028",
+    area: "tecnicos",
+    type: "directo",
+    difficulty: "alto",
+    topic: "Criterios TEPJF",
+    prompt:
+      "La jurisprudencia del TEPJF sobre individualización de sanciones exige análisis de:",
+    options: [
+      "Bien jurídico tutelado, circunstancias, dolo/culpa, reincidencia, capacidad económica.",
+      "Sólo la capacidad económica.",
+      "Sólo la intencionalidad.",
+      "Opinión pública e imagen institucional.",
+    ],
+    correctIndex: 0,
+    explanation:
+      "La individualización exige examen integral: bien jurídico, circunstancias, dolo/culpa, reincidencia, capacidad económica, proporcionalidad.",
+  },
+  {
+    id: "tec-029",
+    area: "tecnicos",
+    type: "directo",
+    difficulty: "experto",
+    topic: "Violencia política",
+    prompt:
+      "La violencia política contra las mujeres en razón de género (VPMRG) en sede sancionadora se tramita usualmente vía:",
+    options: [
+      "Juicio civil ordinario.",
+      "Procedimiento Especial Sancionador (PES).",
+      "Fiscalización de gastos únicamente.",
+      "Recurso administrativo interno del partido.",
+    ],
+    correctIndex: 1,
+    explanation:
+      "La VPMRG prevista en la LGIPE se tramita por PES por su carácter urgente, sin perjuicio de otras vías.",
+  },
+  {
+    id: "tec-030",
+    area: "tecnicos",
+    type: "directo",
+    difficulty: "alto",
+    topic: "Calidades del procedimiento",
+    prompt:
+      "Son principios rectores del procedimiento sancionador, entre otros:",
+    options: [
+      "Legalidad, debido proceso, presunción de inocencia, proporcionalidad y motivación.",
+      "Celeridad, desconcentración administrativa, y discrecionalidad técnica.",
+      "Autonomía, gratuidad universal y oralidad absoluta.",
+      "Secrecía, inmediatez y decisión por mayoría simple.",
+    ],
+    correctIndex: 0,
+    explanation:
+      "Principios clásicos del ius puniendi administrativo, consolidados por el TEPJF.",
+  },
 ];
